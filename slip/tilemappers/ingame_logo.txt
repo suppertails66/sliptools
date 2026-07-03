@@ -1,0 +1,21 @@
+#******************************************************************************
+# ingame_logo tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/ingame_statwin_mod.pal
+dest=out/grp/ingame_logo.bin
+loadAddr=0x3F0
+#minTiles=0x200
+maxTiles=0x40
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/hud_logo.png
+dest=out/maps/ingame_logo.bin
+priority=1
+

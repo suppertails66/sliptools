@@ -1,0 +1,55 @@
+#******************************************************************************
+# ingame_statwin tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/ingame_statwin_mod.pal
+dest=out/grp/ingame_statwin.bin
+loadAddr=0x300
+#minTiles=0x200
+maxTiles=0x90
+#blacklist=360-363
+
+#******************************************************************************
+# backgrounds
+#******************************************************************************
+
+[DirectBackground00]
+source=rsrc_raw/grp/statwin.bin
+unbackground=2-108
+
+# TODO: technically, we should use the output from our modified version of
+# this graphics block here, but the original will probably suffice
+[IndirectBackground00]
+source=rsrc_raw/grp/hud.bin
+loadAddr=0x780
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/ingame_statwin.png
+dest=out/maps/ingame_statwin.bin
+priority=1
+
+[Tilemap01]
+source=out/rsrc/ingame_statwin_time_morning.png
+dest=out/maps/ingame_statwin_time_morning.bin
+priority=1
+
+[Tilemap02]
+source=out/rsrc/ingame_statwin_time_midday.png
+dest=out/maps/ingame_statwin_time_midday.bin
+priority=1
+
+[Tilemap03]
+source=out/rsrc/ingame_statwin_time_evening.png
+dest=out/maps/ingame_statwin_time_evening.bin
+priority=1
+
+[Tilemap04]
+source=out/rsrc/ingame_statwin_time_night.png
+dest=out/maps/ingame_statwin_time_night.bin
+priority=1
+

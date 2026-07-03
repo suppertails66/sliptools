@@ -1,0 +1,20 @@
+#set basepattern=0x2A2
+set basepattern=0x100
+set patternoffset=0
+
+set xorigin=128
+set yorigin=-68
+set xoffset=-26
+set yoffset=0
+
+add x=16  y=0 w=32 h=24 pri=1 pal=2
+add x=48  y=0 w=32 h=24 pri=1 pal=2
+add x=80  y=0 w=24 h=24 pri=1 pal=2
+add x=0  y=16 w=16 h=32 pri=1 pal=2
+add x=16  y=24 w=32 h=24 pri=1 pal=2
+add x=48  y=24 w=32 h=24 pri=1 pal=2
+add x=80  y=24 w=32 h=24 pri=1 pal=2
+
+outputSprites "out/rsrc/op_logo_sprites.bin"
+#outputPreviewGrp "test_preview.png"
+

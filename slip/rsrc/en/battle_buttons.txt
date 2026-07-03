@@ -1,0 +1,21 @@
+# dummy, none of this matters -- graphics are direct overwrite
+set basepattern=0
+set patternoffset=0
+set xorigin=0
+set yorigin=-0
+
+add x=0x00 y=0x00 w=32 h=16 pri=1 pal=0
+add x=0x20 y=0x00 w=32 h=16 pri=1 pal=0
+add x=0x40 y=0x00 w=32 h=16 pri=1 pal=0
+add x=0x60 y=0x00 w=32 h=16 pri=1 pal=0
+add x=0x80 y=0x00 w=32 h=16 pri=1 pal=0
+
+add x=0x00 y=0x10 w=32 h=16 pri=1 pal=0
+add x=0x20 y=0x10 w=32 h=16 pri=1 pal=0
+add x=0x40 y=0x10 w=32 h=16 pri=1 pal=0
+add x=0x60 y=0x10 w=32 h=16 pri=1 pal=0
+add x=0x80 y=0x10 w=32 h=16 pri=1 pal=0
+
+outputSprites "out/rsrc/battle_buttons_sprites.bin"
+#outputPreviewGrp "test_preview.png"
+

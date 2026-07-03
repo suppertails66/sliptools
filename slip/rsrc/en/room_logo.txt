@@ -1,0 +1,33 @@
+set basepattern=0
+set patternoffset=0
+
+# dummy
+set xorigin=0
+set yorigin=0
+set xoffset=0
+set yoffset=0
+
+add x=0x00 y=0x00 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x00 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x00 w=16 h=8 pri=1 pal=0
+add x=0x00 y=0x08 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x08 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x08 w=16 h=8 pri=1 pal=0
+
+add x=0x00 y=0x10 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x10 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x10 w=16 h=8 pri=1 pal=0
+add x=0x00 y=0x18 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x18 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x18 w=16 h=8 pri=1 pal=0
+
+add x=0x00 y=0x20 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x20 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x20 w=16 h=8 pri=1 pal=0
+add x=0x00 y=0x28 w=32 h=8 pri=1 pal=0
+add x=0x20 y=0x28 w=32 h=8 pri=1 pal=0
+add x=0x40 y=0x28 w=16 h=8 pri=1 pal=0
+
+outputSprites "out/rsrc/room_logo_sprites.bin"
+#outputPreviewGrp "test_preview.png"
+

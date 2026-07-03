@@ -1,0 +1,21 @@
+#******************************************************************************
+# citymap tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/ingame_city_statwin_mod.pal
+dest=out/grp/citymap_bg.bin
+loadAddr=0x3F0
+#minTiles=0x200
+maxTiles=0x40
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/citymap_bg.png
+dest=out/maps/citymap_bg.bin
+priority=1
+

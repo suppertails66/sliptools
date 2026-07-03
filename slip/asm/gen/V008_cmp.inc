@@ -1,0 +1,16 @@
+V008_ed_credits0_grp_decmpSize equ 2048
+V008_ed_credits1_grp_decmpSize equ 3584
+V008_ed_credits2_grp_decmpSize equ 5120
+V008_ed_credits3_grp_decmpSize equ 4608
+V008_ed_credits4_grp_decmpSize equ 2816
+V008_ed_credits5_grp_decmpSize equ 2048
+V008_ed_credits6_grp_decmpSize equ 3584
+V008_ed_credits7_grp_decmpSize equ 2048
+V008_ed_credits0_sprites_size equ 2048
+V008_ed_credits1_sprites_size equ 2048
+V008_ed_credits2_sprites_size equ 2048
+V008_ed_credits3_sprites_size equ 2048
+V008_ed_credits4_sprites_size equ 2048
+V008_ed_credits5_sprites_size equ 2048
+V008_ed_credits6_sprites_size equ 2048
+V008_ed_credits7_sprites_size equ 2048

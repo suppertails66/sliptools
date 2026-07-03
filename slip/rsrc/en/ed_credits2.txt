@@ -1,0 +1,42 @@
+set basepattern=0x400
+set patternoffset=0
+
+set xorigin=0
+set yorigin=0
+
+
+
+set yoffset=20
+
+add x=0x08  y=24 w=32 h=16 pri=1 pal=0
+add x=0x28  y=24 w=32 h=16 pri=1 pal=0
+add x=0x48  y=24 w=32 h=16 pri=1 pal=0
+add x=0x68  y=24 w=32 h=16 pri=1 pal=0
+add x=0x88  y=24 w=32 h=16 pri=1 pal=0
+
+add x=0x08  y=44 w=32 h=16 pri=1 pal=0
+add x=0x28  y=44 w=32 h=16 pri=1 pal=0
+add x=0x48  y=44 w=32 h=16 pri=1 pal=0
+add x=0x68  y=44 w=32 h=16 pri=1 pal=0
+add x=0x88  y=44 w=32 h=16 pri=1 pal=0
+
+
+
+set yoffset=4
+
+add x=0x38  y=158 w=32 h=16 pri=1 pal=0
+add x=0x58  y=158 w=32 h=16 pri=1 pal=0
+add x=0x78  y=158 w=32 h=16 pri=1 pal=0
+add x=0x98  y=158 w=32 h=16 pri=1 pal=0
+add x=0xB8  y=158 w=32 h=16 pri=1 pal=0
+add x=0xD8  y=158 w=32 h=16 pri=1 pal=0
+
+add x=0x38  y=178 w=32 h=16 pri=1 pal=0
+add x=0x58  y=178 w=32 h=16 pri=1 pal=0
+add x=0x78  y=178 w=32 h=16 pri=1 pal=0
+add x=0x98  y=178 w=32 h=16 pri=1 pal=0
+add x=0xB8  y=178 w=32 h=16 pri=1 pal=0
+add x=0xD8  y=178 w=32 h=16 pri=1 pal=0
+
+outputSprites "out/rsrc/ed_credits2_sprites.bin"
+#outputPreviewGrp "test_preview.png"

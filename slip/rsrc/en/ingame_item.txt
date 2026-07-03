@@ -1,0 +1,12 @@
+# dummy, none of this matters -- graphics are direct overwrite
+set basepattern=0
+set patternoffset=0
+set xorigin=0
+set yorigin=-0
+
+add x=0  y=16 w=32 h=32 pri=1 pal=2
+add x=0  y=0 w=32 h=16 pri=1 pal=2
+
+outputSprites "out/rsrc/ingame_item_sprites.bin"
+#outputPreviewGrp "test_preview.png"
+

@@ -1,0 +1,68 @@
+set basepattern=0x480
+set patternoffset=0
+
+set xorigin=32
+set yorigin=-120
+set xoffset=-128
+set yoffset=-133
+
+# "magical girl"
+add x=0x68  y=0x30 w=32 h=32 pri=1 pal=2
+add x=0x88  y=0x30 w=32 h=32 pri=1 pal=2
+add x=0xA8  y=0x30 w=32 h=32 pri=1 pal=2
+add x=0xC8  y=0x30 w=16 h=32 pri=1 pal=2
+
+# "silk"
+add x=0x30  y=0x50 w=32 h=32 pri=1 pal=2
+add x=0x50  y=0x50 w=32 h=32 pri=1 pal=2
+add x=0x70  y=0x50 w=32 h=32 pri=1 pal=2
+add x=0x30  y=0x70 w=32 h=16 pri=1 pal=2
+add x=0x50  y=0x70 w=32 h=16 pri=1 pal=2
+add x=0x70  y=0x70 w=32 h=16 pri=1 pal=2
+
+# "y"
+add x=0x90  y=0x58 w=32 h=16 pri=1 pal=2
+add x=0x90  y=0x68 w=24 h=24 pri=1 pal=2
+
+# "Lip"
+add x=0xB8  y=0x50 w=16 h=8 pri=1 pal=2
+add x=0xB8  y=0x58 w=24 h=16 pri=1 pal=2
+add x=0xB8  y=0x68 w=16 h=24 pri=1 pal=2
+add x=0xC8  y=0x70 w=32 h=16 pri=1 pal=2
+add x=0xD0  y=0x68 w=24 h=8 pri=1 pal=2
+add x=0xD8  y=0x48 w=24 h=32 pri=1 pal=2
+add x=0xE8  y=0x68 w=16 h=32 pri=1 pal=2
+add x=0xF0  y=0x58 w=24 h=16 pri=1 pal=2
+add x=0x108 y=0x60 w=8 h=24 pri=1 pal=2
+add x=0xF8  y=0x68 w=16 h=16 pri=1 pal=2
+add x=0xF8  y=0x78 w=8 h=8 pri=1 pal=2
+
+outputSprites "out/rsrc/title_logo_sprites.bin"
+#outputPreviewGrp "test_preview.png"
+
+
+
+set xoffset=-128
+set yoffset=-188
+
+
+openGrp "out/rsrc/title_pressstart_1.png"
+
+add x=0x60  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0x80  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0xA0  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0xC0  y=0xB0 w=32 h=8 pri=1 pal=2
+
+outputSprites "out/rsrc/title_pressstart_1_sprites.bin"
+
+
+
+openGrp "out/rsrc/title_pressstart_2.png"
+
+add x=0x60  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0x80  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0xA0  y=0xB0 w=32 h=8 pri=1 pal=2
+add x=0xC0  y=0xB0 w=32 h=8 pri=1 pal=2
+
+outputSprites "out/rsrc/title_pressstart_2_sprites.bin"
+

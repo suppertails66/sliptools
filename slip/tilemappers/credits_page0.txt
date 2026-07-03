@@ -1,0 +1,34 @@
+#******************************************************************************
+# credits_page0 tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/credits.pal
+dest=out/grp/credits_page0.bin
+loadAddr=0x300
+#minTiles=0x200
+maxTiles=0x380
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/credits_0.png
+dest=out/maps/credits_0.bin
+priority=0
+palette=2
+
+[Tilemap01]
+source=out/rsrc/credits_1.png
+dest=out/maps/credits_1.bin
+priority=0
+palette=2
+
+[Tilemap02]
+source=out/rsrc/credits_2.png
+dest=out/maps/credits_2.bin
+priority=0
+palette=2
+

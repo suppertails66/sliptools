@@ -1,0 +1,335 @@
+== memory ==
+0xE344 = some kind of coarse x-pos
+0xE346 = some kind of coarse y-pos
+0xE45C = word: lip's walk speed in pixels per frame
+0xE45E = word: camera x-pos
+0xE460 = word: camera y-pos
+0xE76A = word: lip's camera-relative x-pos
+0xE774 = word: lip's camera-relative y-pos
+
+== overall structure and things that need to be changed ==
+
+text.
+note that anything that uses text printing contains a copy of a full SJIS font
+(0xE950 bytes), which should provide ample room for any additions.
+  - LOAD: game load interface
+  - ROOM: lip's room interstitials
+  - CLAS: classroom interstitials
+  - M***, P***, E*** (000-088) = map data.
+    - M = data block, P = program data, E = event data.
+      all files come in sets of three that are normally loaded together.
+      it's not clear if another numbered file can be loaded in place of the
+      "canonical" one under some circumstance.
+      - P*** contains the interface text/graphics
+      - M*** contains the font, and presumably also map graphics/layout data
+      - E*** contains text for map events
+        - these files are limited to 0x4000 bytes total (buffered to pram 0x7C000
+          before being copied to word ram)
+  - SMP* (0-3) = battle programs
+  - T*** (001-087) = talk mode programs
+
+cutscenes
+  - TI** (01-11): chapter title programs
+  TODO
+    
+map loading procedure:
+  - load P*** (map program) file to FF4000 and execute it
+  - map program initializes itself by:
+    - loading E*** to pram 7C000, then transferring it to word ram 0x200000
+    - loading M*** to pram 18000, then copying certain resources (e.g. font)
+      to word ram
+      - resource locations are hardcoded on a per-map basis,
+        e.g. font is loaded from 0x3296A for P000, 0x34C8C for P001...
+
+- MESSAGE is probably junk?
+  - placed immediately after ABS/BIB/CPY files and before BIOS
+  - second half of file is exact repeat of first half?
+  - the 0x1000-byte block beginning at 0x1A12D8 repeats to the file's
+    halfway point (0x232800)?
+
+- map 021 is a developer room.
+  map name "M021" (required for loading) is present in many files:
+grep: E002.: binary file matches
+grep: E007.: binary file matches
+grep: E017.: binary file matches
+grep: E021.: binary file matches
+grep: E040.: binary file matches
+grep: E045.: binary file matches
+grep: E046.: binary file matches
+grep: E081.: binary file matches
+grep: E082.: binary file matches
+grep: E083.: binary file matches
+grep: E084.: binary file matches
+grep: E086.: binary file matches
+grep: E087.: binary file matches
+grep: E088.: binary file matches
+grep: P021.: binary file matches
+- of these, at least E017 actually contains a script command to load this map,
+  at 0xD5C.
+- E017 is one of the maps for episode 1, containing e.g. the park event
+- the target script data seems to correspond to (the talk script for?)
+  obj 0x1E (beginning at 0xBE0).
+  this is a warp object specifying a position range of
+  (0x0000, 0x00AB), (0x0000, 0x00C6) -- multiply by 8 to get actual target range of
+  (0x0000, 0x0558), (0x0000, 0x0630).
+  to reach this warp, start from the left side of the crosswalk with the
+  "green ladies" and go south to the next marked crosswalk, then left to the exit.
+  when triggered, the interaction script at 0xBFC runs.
+  ...but it appears that the relevant bit that would link to map 021 is "unlinked":
+  the script first checks if flag C is clear and goes to M006 if so, then immediately
+  checks if flag C is set and goes to M016 if so.
+  the numerous checks that follow are all unreachable (left in by accident?).
+- in any event, the condition that WOULD trigger M021 being loaded is bitflag 0x53
+  being set: i.e. the value at 0xFFF54C + 0xA (0xFFF556), ANDed with 0x08, is not 0.
+  but since the check can't run, that doesn't matter at all.
+- no other map appears to contain the necessary pointer to the string "M021" to
+  trigger the transition to that map, so this is probably completely inaccessible
+  without modifying the game.
+- well, screw it, this works:
+  OPEN_FILE F_TI01
+  SECTION_OVERWRITE debugRoomTest,0x0020014C
+;     move.w #0x5030,d3
+;     move.w #0x3031,d4
+    move.w #0x5030,d3
+    move.w #0x3231,d4
+  ENDS
+- which starts you in this room directly after starting a new game.
+  leaving it puts you right next to the npc in the upper-left corner of the
+  city who's begging for booze, so probably that was how you were supposed to
+  access it -- presumably you could give him a drink or something, which would
+  have given a purpose to the completely useless "give" command.
+- anyway, the unused scenes they try to show you are the V009-V015 cutscene
+  files that were removed from the disc for the final game, so there's not a
+  lot to see here
+
+
+リラルル　ラリルル　リラルル　リップ
+リラルル　ラリルル　リラルル　リップ
+リップは魔法の女の子　リップ　リップ　こんにちは
+
+年頃だもの　いろいろと
+悩みごとナド　ありますけど
+毎日出会う　サプライズ
+くよくよしてる　ひまはないの
+
+あぁ　世界のどこかで　めくるめく　ときめきが　待っている
+
+リラルル　ラリルル　リラルル　リップ
+リップは魔法の女の子　リップ　リップ　こんにちは
+
+たて涙が　こぼれたって
+楽しいことを　思い出すの
+不思議と元気　パラダイス
+わくわく勇気　わいてくるの
+
+あぁ　世界のどこかで　めくるめく　ときめきが　待っている
+
+リラルル　ラリルル　リラルル　リップ
+リップは魔法の女の子　リップ　リップ　こんにちは
+
+
+
+
+
+
+リラルル　ラリルル
+li la lu lu la li lu lu
+リラルル　リップ
+li la lu lu lippu
+リラルル　ラリルル
+li la lu lu la li lu lu
+リラルル　リップ
+li la lu lu lippu
+リップは魔法の女の子
+lippu wa mahou no onna no ko
+リップ　リップ　こんにちは
+lippu lippu konnichi wa
+
+年頃だもの　いろいろと
+toshigoro da mono iroiro to
+悩みごとナド　ありますけど
+nayamigoto nado arimasu kedo
+毎日出会う　サプライズ
+mainichi deau sapuraizu
+くよくよしてる　ひまはないの
+kuyokuyo shiteru hima wa nai no
+
+あぁ　世界のどこかで
+aa sekai no doko ka de
+めくるめく　ときめきが
+mekurumeku tokimeki ga
+待っている
+matteiru
+
+リラルル　ラリルル
+li la lu lu la li lu lu
+リラルル　リップ
+li la lu lu lippu
+リップは魔法の女の子
+lippu wa mahou no onna no ko
+リップ　リップ　こんにちは
+lippu lippu konnichi wa
+
+たとえ涙が　こぼれたって
+tatoe namida ga koboretatte
+楽しいことを　思い出すの
+tanoshii koto o omoidasu no
+不思議と元気　パラダイス
+fushigi to genki paradaisu
+わくわく勇気　わいてくるの
+wakuwaku yuuki waitekuru no
+
+[repeat]
+
+
+
+
+
+
+
+リラルル　ラリルル
+Li-la-lu-lu, la-li-lu-lu,
+リラルル　リップ
+li-la-lu-lu, Lip
+リラルル　ラリルル
+Li-la-lu-lu, la-li-lu-lu,
+リラルル　リップ
+li-la-lu-lu, Lip
+リップは魔法の女の子
+Lip is a magical girl
+リップ　リップ　こんにちは
+Lip, Lip, hello
+
+年頃だもの　いろいろと
+I'm growing up; I've got
+悩みごとナド　ありますけど
+all kinds of problems, but
+毎日出会う　サプライズ
+every day brings surprises
+くよくよしてる　ひまはないの
+There's no time to mope
+^--- perhaps intended as "I don't have time to mope over the surprises I meet every day", but let's do it this way for the sake of keeping an approximate line-for-line matchup
+
+あぁ　世界のどこかで
+Ah, somewhere in the world
+めくるめく　ときめきが
+a dazzling passion
+待っている
+awaits
+
+リラルル　ラリルル
+Li-la-lu-lu, la-li-lu-lu,
+リラルル　リップ
+li-la-lu-lu, Lip
+リップは魔法の女の子
+Lip is a magical girl
+リップ　リップ　こんにちは
+Lip, Lip, hello
+
+たとえ涙が　こぼれたって
+Even when my tears run
+楽しいことを　思い出すの
+I remember fun times
+不思議と元気　パラダイス
+Wonderful and happy, paradise
+わくわく勇気　わいてくるの
+I swell with thrills and courage
+
+[repeat]
+
+[TV SIZE VER END NARRATION]:
+あたし、リップ！１１歳！
+辛いことや悲しいこともあるけど、あたし負けない！
+だって、女の子だもん！
+I'm Lip! I'm eleven!
+Things might get tough, I might feel sad,
+but I never give up!
+After all, I'm a girl!
+
+
+
+
+
+
+
+
+
+
+見下ろす街は黄昏色
+みんなのことを想いだす
+
+春　桜の木の下で
+夏　プールサイドで
+秋　ポプラの並木道で
+冬　雪のグランドで
+
+みんな　みんな　ありがとう
+どんなことも忘れはしない
+みんな　みんな　ありがとう
+リップは幸せです
+
+みんな　みんな　ありがとう
+どんなことも忘れはしない
+みんな　みんな　ありがとう
+リップは幸せです
+
+
+
+
+
+見下ろす街は黄昏色
+miurosu machi wa tasogare iro
+みんなのことを想いだす
+minna no koto o omoidasu
+
+春　桜の木の下で
+haru sakura no ki no shita de
+夏　プールサイドで
+natsu puurusaido de
+秋　ポプラの並木道で
+aki popura no namikimichi de
+冬　雪のグランドで
+fuyu yuki no gurando de
+
+みんな　みんな　ありがとう
+minna minna arigatou
+どんなことも忘れはしない
+donna koto mo wasure wa shinai
+みんな　みんな　ありがとう
+minna minna arigatou
+リップは幸せです
+lippu wa shiawase desu
+
+[repeat]
+
+
+
+
+
+見下ろす街は黄昏色
+The town I see below is twilit
+みんなのことを想いだす
+I think back to everyone
+
+春　桜の木の下で
+Spring; beneath the cherry trees
+夏　プールサイドで
+Summer; at the poolside
+秋　ポプラの並木道で
+Fall; in the poplar-lined boulevard
+冬　雪のグランドで
+Winter; in the snowy schoolyard
+
+みんな　みんな　ありがとう
+Thank you, all of you
+どんなことも忘れはしない
+I'll never forget a thing
+みんな　みんな　ありがとう
+Thank you, all of you
+リップは幸せです
+Lip is happy
+
+みんな　みんな　ありがとう
+どんなことも忘れはしない
+想いでたち　ありがとう
+リップは幸せです

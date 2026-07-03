@@ -1,0 +1,21 @@
+#******************************************************************************
+# eyecatch_v004 tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/eyecatch_v004.pal
+dest=out/grp/eyecatch_v004.bin
+loadAddr=0x0
+#minTiles=0x200
+maxTiles=0x700
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/eyecatch_v004.png
+dest=out/maps/eyecatch_v004.bin
+priority=0
+

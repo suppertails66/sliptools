@@ -1,0 +1,21 @@
+#******************************************************************************
+# eptitle_9 tilemap generator script
+#******************************************************************************
+
+[Properties]
+palette=rsrc_raw/pal/eptitle.pal
+dest=out/grp/eptitle_9.bin
+loadAddr=0x0
+#minTiles=0x200
+maxTiles=0x600
+#blacklist=360-363
+
+#******************************************************************************
+# Main layout
+#******************************************************************************
+
+[Tilemap00]
+source=out/rsrc/eptitle_9.png
+dest=out/maps/eptitle_9.bin
+priority=0
+

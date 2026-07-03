@@ -1,0 +1,61 @@
+set basepattern=0x7F2
+set patternoffset=0
+
+set xorigin=8
+set yorigin=8
+set xoffset=0
+set yoffset=0
+
+
+
+add x=0  y=0 w=16 h=16 pri=1 pal=2
+
+outputSprites "out/rsrc/citymap_icons_lip_sprites.bin"
+
+
+set xorigin=24
+set yorigin=8
+set xoffset=0
+set yoffset=0
+
+add x=16  y=0 w=8 h=8 pri=1 pal=2
+
+# sprite list output here is not actually used -- graphic is put in
+# manual sprite definitions to minimize vram use
+outputSprites "out/rsrc/citymap_icons_selector_sprites.bin"
+
+
+set xorigin=40
+set yorigin=8
+set xoffset=0
+set yoffset=0
+
+add x=32  y=0 w=16 h=16 pri=1 pal=2
+
+outputSprites "out/rsrc/newicon_talk.bin"
+
+
+set xorigin=56
+set yorigin=8
+set xoffset=0
+set yoffset=0
+
+add x=48  y=0 w=16 h=16 pri=1 pal=2
+
+outputSprites "out/rsrc/newicon_look.bin"
+
+
+
+
+# dummy: this is actually used to transition from the message window to
+# the HUD more smoothly
+
+#set xorigin=0
+#set yorigin=16
+#set xoffset=0
+#set yoffset=0
+
+# ensure final tile of vram is filled with this
+#add x=0  y=16 w=8 h=8 pri=1 pal=2
+
+#outputSprites "out/rsrc/newicon_huddummy.bin"
